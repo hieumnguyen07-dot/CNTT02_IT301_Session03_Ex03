@@ -10,7 +10,7 @@
 
 **Cách sửa phần ghép:**
 - Hiện tại reverse_code viết code[0] + reverse_code(code[1:]), giữ ký tự đầu ở phía trước nên không đảo được chuỗi.
-- Sửa thành reverse_code(code[1:]) + code[0] (ghép ký tự đầu vào sau phần chuỗi còn lại đã đảo) hoặc code[-1] + reverse_code(code[:-1]).
+- Sửa thành reverse_code(code[1:]) + code[0]  hoặc code[-1] + reverse_code(code[:-1]).
 
 ## 2. Chạy tay is_symmetric("7887")
 
@@ -34,16 +34,16 @@
 
 ## 5. Ba câu hỏi kiểm tra sau khi sửa
 
-1. reverse_code có trả về đúng chuỗi đảo ngược cho chuỗi rỗng "", chuỗi 1 ký tự, chuỗi chẵn/lẻ và vẫn tuân thủ cách viết đệ quy (không dùng vòng lặp hay lát cắt đảo [::-1]/reversed) không?
+1. reverse_code có trả về đúng chuỗi đảo ngược cho chuỗi rỗng "", chuỗi 1 ký tự, chuỗi chẵn/lẻ và vẫn tuân thủ cách viết đệ quy không?
 2. is_symmetric có trả về đúng kết quả cho chuỗi rỗng "", chuỗi 1 ký tự, chuỗi đối xứng chẵn/lẻ và chuỗi không đối xứng chẵn/lẻ không?
 3. Khi chạy python kiem_tra.py, tất cả các bài kiểm tra có vượt qua mà không phát sinh IndexError hay RecursionError không?
 
 ## 6. Số lời gọi với mã dài k ký tự; mã 5.000 ký tự
 
 - **Với mã dài $k$ ký tự:**
-  - reverse_code gọi đệ quy lùi từng ký tự cho tới chuỗi rỗng "", tạo ra $k + 1$ lời gọi hàm.
+  - reverse_code gọi đệ quy lùi từng ký tự cho tới chuỗi rỗng "", tạo ra k + 1 lời gọi hàm.
   - is_symmetric thu hẹp 2 ký tự mỗi bước nên thực hiện tối đa khoảng $\lfloor k / 2 \rfloor + 1$ lời gọi (nếu không dừng sớm do khác ký tự).
 - **Với mã dài 5.000 ký tự:**
   - reverse_code thực hiện 5.001 lời gọi hàm.
   - is_symmetric thực hiện tối đa 2.501 lời gọi hàm.
-  - Cả hai đều có độ sâu đệ quy vượt ngưỡng giới hạn mặc định 1.000 của Python nếu chạy trực tiếp mà không tăng giới hạn đệ quy (sys.setrecursionlimit).
+  - Cả hai đều có độ sâu đệ quy vượt ngưỡng giới hạn mặc định 1.000 của Python nếu chạy trực tiếp mà không tăng giới hạn đệ quy.
