@@ -7,7 +7,6 @@
 | reverse_code("ABC") | reverse_code("BC") | "A" + "CB" -> "ACB" (thực tế) |
 | reverse_code("BC") | reverse_code("C") | "B" + "C" -> "BC" |
 | reverse_code("C") | reverse_code("") | "C" + "" -> "C" |
-| reverse_code("") | *(cơ sở đệ quy)* | "" |
 
 **Cách sửa phần ghép:**
 - Hiện tại reverse_code viết code[0] + reverse_code(code[1:]), giữ ký tự đầu ở phía trước nên không đảo được chuỗi.
