@@ -5,12 +5,12 @@ def reverse_code(code):
     # Trả về chuỗi code viết ngược.
     if code == "":
         return ""
-    return code[0] + reverse_code(code[1:])
+    return reverse_code(code[1:]) + code[0]
 
 
 def is_symmetric(code):
     # True nếu code đọc xuôi và đọc ngược giống nhau. Chuỗi rỗng và chuỗi một ký tự là đối xứng.
-    if len(code) == 1:
+    if len(code) <= 1:
         return True
     if code[0] != code[-1]:
         return False
